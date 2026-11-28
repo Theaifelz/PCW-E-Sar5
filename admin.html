@@ -156,7 +156,7 @@
                                     <text x="50" y="40" text-anchor="middle" font-weight="800" font-size="15" fill="#581c87" id="progress-m1-text">0%</text>
                                 </svg>
                             </div>
-                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight">มาตรฐานที่ 1<br><span class="text-[8px] text-slate-400 font-medium">คุณภาพผู้เรียน</span></p>
+                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight"><span id="gauge-title-1">มาตรฐานที่ 1</span><br><span id="gauge-sub-1" class="text-[8px] text-slate-400 font-medium">คุณภาพผู้เรียน</span></p>
                         </div>
 
                         <div class="flex flex-col items-center justify-between p-2.5 bg-white/90 rounded-2xl border border-amber-200 shadow-sm hover:border-amber-400 transition-colors">
@@ -167,7 +167,7 @@
                                     <text x="50" y="40" text-anchor="middle" font-weight="800" font-size="15" fill="#b45309" id="progress-m2-text">0%</text>
                                 </svg>
                             </div>
-                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight">มาตรฐานที่ 2<br><span class="text-[8px] text-slate-400 font-medium">การบริหารจัดการ</span></p>
+                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight"><span id="gauge-title-2">มาตรฐานที่ 2</span><br><span id="gauge-sub-2" class="text-[8px] text-slate-400 font-medium">การบริหารจัดการ</span></p>
                         </div>
 
                         <div class="flex flex-col items-center justify-between p-2.5 bg-white/90 rounded-2xl border border-teal-200 shadow-sm hover:border-teal-400 transition-colors">
@@ -178,7 +178,7 @@
                                     <text x="50" y="40" text-anchor="middle" font-weight="800" font-size="15" fill="#0f766e" id="progress-m3-text">0%</text>
                                 </svg>
                             </div>
-                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight">มาตรฐานที่ 3<br><span class="text-[8px] text-slate-400 font-medium">การจัดประสบการณ์</span></p>
+                            <p class="text-[10px] font-bold text-slate-600 mt-1 text-center leading-tight"><span id="gauge-title-3">มาตรฐานที่ 3</span><br><span id="gauge-sub-3" class="text-[8px] text-slate-400 font-medium">การจัดประสบการณ์</span></p>
                         </div>
                     </div>
                 </div>
@@ -186,48 +186,48 @@
         </div>
 
         <main class="max-w-4xl mx-auto px-4 py-4">
-            <div id="tabs-navigation-container" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5 border-b border-slate-200/60 pb-4">
+            <div id="tabs-navigation-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5 border-b border-slate-200/60 pb-4">
                 <!-- Standard 1 Card Tab (Purple with Hover Color-Flip & Elastic Zoom Pop) -->
-                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn group p-3.5 rounded-2xl bg-white border-l-8 border-[#a855f7] border-t border-r border-b border-purple-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#9333ea] hover:bg-[#faf5ff]/40 hover:shadow-lg transition-all duration-300">
-                    <div id="tab-icon-box-1" class="w-10 h-10 rounded-xl bg-[#a855f7] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-purple-300 group-hover:bg-white group-hover:text-[#a855f7] group-hover:border-[#a855f7] transition-all duration-300">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn group p-3 rounded-2xl bg-white border-l-8 border-[#a855f7] border-t border-r border-b border-purple-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#9333ea] hover:bg-[#faf5ff]/40 hover:shadow-lg transition-all duration-300">
+                    <div id="tab-icon-box-1" class="w-9 h-9 rounded-xl bg-[#a855f7] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm border border-purple-300 group-hover:bg-white group-hover:text-[#a855f7] group-hover:border-[#a855f7] transition-all duration-300">
                         <i class="fa-solid fa-star"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] uppercase font-bold text-[#7e22ce] block leading-tight">คุณภาพผู้เรียน</span>
-                        <h3 id="tab-title-1" class="text-xs md:text-sm font-extrabold text-[#581c87]">มาตรฐานที่ 1</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-1" class="text-[10px] uppercase font-bold text-[#7e22ce] block leading-tight whitespace-nowrap truncate">คุณภาพผู้เรียน</span>
+                        <h3 id="tab-title-1" class="text-xs md:text-sm font-extrabold text-[#581c87] whitespace-nowrap truncate">มาตรฐานที่ 1</h3>
                     </div>
                 </button>
 
                 <!-- Standard 2 Card Tab (Amber Gold with Hover Color-Flip & Elastic Zoom Pop) -->
-                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn group p-3.5 rounded-2xl bg-white border-l-8 border-[#f59e0b] border-t border-r border-b border-amber-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#d97706] hover:bg-[#fefce8]/40 hover:shadow-lg transition-all duration-300">
-                    <div id="tab-icon-box-2" class="w-10 h-10 rounded-xl bg-[#f59e0b] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-amber-300 group-hover:bg-white group-hover:text-[#f59e0b] group-hover:border-[#f59e0b] transition-all duration-300">
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn group p-3 rounded-2xl bg-white border-l-8 border-[#f59e0b] border-t border-r border-b border-amber-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#d97706] hover:bg-[#fefce8]/40 hover:shadow-lg transition-all duration-300">
+                    <div id="tab-icon-box-2" class="w-9 h-9 rounded-xl bg-[#f59e0b] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm border border-amber-300 group-hover:bg-white group-hover:text-[#f59e0b] group-hover:border-[#f59e0b] transition-all duration-300">
                         <i class="fa-solid fa-folder-open"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] uppercase font-bold text-[#b45309] block leading-tight">การบริหารจัดการ</span>
-                        <h3 id="tab-title-2" class="text-xs md:text-sm font-extrabold text-[#713f12]">มาตรฐานที่ 2</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-2" class="text-[10px] uppercase font-bold text-[#b45309] block leading-tight whitespace-nowrap truncate">การบริหารจัดการ</span>
+                        <h3 id="tab-title-2" class="text-xs md:text-sm font-extrabold text-[#713f12] whitespace-nowrap truncate">มาตรฐานที่ 2</h3>
                     </div>
                 </button>
 
                 <!-- Standard 3 Card Tab (Mint Teal with Hover Color-Flip & Elastic Zoom Pop) -->
-                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn group p-3.5 rounded-2xl bg-white border-l-8 border-[#14b8a6] border-t border-r border-b border-teal-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#0d9488] hover:bg-[#f0fdfa]/40 hover:shadow-lg transition-all duration-300">
-                    <div id="tab-icon-box-3" class="w-10 h-10 rounded-xl bg-[#14b8a6] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-teal-300 group-hover:bg-white group-hover:text-[#14b8a6] group-hover:border-[#14b8a6] transition-all duration-300">
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn group p-3 rounded-2xl bg-white border-l-8 border-[#14b8a6] border-t border-r border-b border-teal-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#0d9488] hover:bg-[#f0fdfa]/40 hover:shadow-lg transition-all duration-300">
+                    <div id="tab-icon-box-3" class="w-9 h-9 rounded-xl bg-[#14b8a6] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm border border-teal-300 group-hover:bg-white group-hover:text-[#14b8a6] group-hover:border-[#14b8a6] transition-all duration-300">
                         <i class="fa-solid fa-chalkboard-user"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] uppercase font-bold text-[#0f766e] block leading-tight">การจัดประสบการณ์</span>
-                        <h3 id="tab-title-3" class="text-xs md:text-sm font-extrabold text-[#134e4a]">มาตรฐานที่ 3</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-3" class="text-[10px] uppercase font-bold text-[#0f766e] block leading-tight whitespace-nowrap truncate">การจัดประสบการณ์</span>
+                        <h3 id="tab-title-3" class="text-xs md:text-sm font-extrabold text-[#134e4a] whitespace-nowrap truncate">มาตรฐานที่ 3</h3>
                     </div>
                 </button>
 
                 <!-- Builder Card Tab (Rose Pink with Hover Color-Flip & Elastic Zoom Pop) -->
-                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn group p-3.5 rounded-2xl bg-white border-l-8 border-[#ec4899] border-t border-r border-b border-pink-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#be185d] hover:bg-[#fdf2f8]/40 hover:shadow-lg transition-all duration-300">
-                    <div id="tab-icon-box-4" class="w-10 h-10 rounded-xl bg-[#ec4899] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-pink-300 group-hover:bg-white group-hover:text-[#ec4899] group-hover:border-[#ec4899] transition-all duration-300">
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn group p-3 rounded-2xl bg-white border-l-8 border-[#ec4899] border-t border-r border-b border-pink-200 shadow-md text-left flex items-center gap-2.5 hover:border-[#be185d] hover:bg-[#fdf2f8]/40 hover:shadow-lg transition-all duration-300">
+                    <div id="tab-icon-box-4" class="w-9 h-9 rounded-xl bg-[#ec4899] text-white flex items-center justify-center text-sm flex-shrink-0 shadow-sm border border-pink-300 group-hover:bg-white group-hover:text-[#ec4899] group-hover:border-[#ec4899] transition-all duration-300">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
-                    <div>
-                        <span class="text-[9px] uppercase font-bold text-[#be185d] block leading-tight">ตกแต่งหน้าเว็บ</span>
-                        <h3 id="tab-title-4" class="text-xs md:text-sm font-extrabold text-[#831843]">Google Sites Builder</h3>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] uppercase font-bold text-[#be185d] block leading-tight whitespace-nowrap truncate">การตั้งค่าระบบ</span>
+                        <h3 id="tab-title-4" class="text-xs md:text-sm font-extrabold text-[#831843] whitespace-nowrap truncate">จัดการข้อมูลหน้าเว็บ</h3>
                     </div>
                 </button>
             </div>
@@ -281,9 +281,33 @@
                         </div>
                     </div>
 
+                    <!-- Standard Names Configuration Section -->
+                    <div class="pt-3 border-t border-slate-100 space-y-3">
+                        <h4 class="font-extrabold text-[#831843] text-xs flex items-center gap-1.5">
+                            <i class="fa-solid fa-tags text-[#ec4899]"></i> ตั้งค่าชื่อและคำโปรยการ์ดมาตรฐานที่ 1 – 3
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-3 bg-purple-50/60 rounded-2xl border border-purple-200 space-y-2">
+                                <span class="text-[10px] font-extrabold text-[#7e22ce] block">การ์ดมาตรฐานที่ 1 (สีม่วง)</span>
+                                <input type="text" id="builder-std1-sub" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-purple-200 rounded-xl bg-white font-medium text-slate-700" placeholder="คำโปรย (เช่น คุณภาพผู้เรียน)">
+                                <input type="text" id="builder-std1-title" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-purple-200 rounded-xl bg-white font-bold text-slate-800" placeholder="ชื่อหลัก (เช่น มาตรฐานที่ 1)">
+                            </div>
+                            <div class="p-3 bg-amber-50/60 rounded-2xl border border-amber-200 space-y-2">
+                                <span class="text-[10px] font-extrabold text-[#b45309] block">การ์ดมาตรฐานที่ 2 (สีทอง)</span>
+                                <input type="text" id="builder-std2-sub" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-amber-200 rounded-xl bg-white font-medium text-slate-700" placeholder="คำโปรย (เช่น การบริหารจัดการ)">
+                                <input type="text" id="builder-std2-title" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-amber-200 rounded-xl bg-white font-bold text-slate-800" placeholder="ชื่อหลัก (เช่น มาตรฐานที่ 2)">
+                            </div>
+                            <div class="p-3 bg-teal-50/60 rounded-2xl border border-teal-200 space-y-2">
+                                <span class="text-[10px] font-extrabold text-[#0f766e] block">การ์ดมาตรฐานที่ 3 (สีมินต์)</span>
+                                <input type="text" id="builder-std3-sub" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-teal-200 rounded-xl bg-white font-medium text-slate-700" placeholder="คำโปรย (เช่น การจัดประสบการณ์)">
+                                <input type="text" id="builder-std3-title" oninput="liveUpdateHeader()" class="w-full px-3 py-1.5 text-xs border border-teal-200 rounded-xl bg-white font-bold text-slate-800" placeholder="ชื่อหลัก (เช่น มาตรฐานที่ 3)">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="pt-2 text-right flex justify-end gap-2">
                         <button onclick="saveHeaderSettings()" class="bg-[#ec4899] hover:bg-[#be185d] text-white px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-1.5">
-                            <i class="fa-solid fa-floppy-disk text-sm"></i> บันทึกส่วนหัวลง Google Sheets
+                            <i class="fa-solid fa-floppy-disk text-sm"></i> บันทึกการตั้งค่าลง Google Sheets
                         </button>
                     </div>
                 </div>
@@ -513,7 +537,7 @@
     </div>
 
     <script>
-        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwTIoD9LfLqCtMp7E9o4kTYDONctTsXYT4lkQ13D3T8xv6ysmjy0fHdn8Kls-7gGEpA/exec";
+        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/YOUR_APPS_SCRIPT_ID/exec";
 
         let activeStandardId = 1;
         let pendingConfirmAction = null;
@@ -526,7 +550,13 @@
             schoolName: "โรงเรียนปากชมวิทยา",
             schoolLogo: "",
             headerTitle: "ระบบการประเมินคุณภาพภายนอก สมศ. รอบ 5",
-            headerSubtitle: "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล"
+            headerSubtitle: "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล",
+            std1Sub: "คุณภาพผู้เรียน",
+            std1Title: "มาตรฐานที่ 1",
+            std2Sub: "การบริหารจัดการ",
+            std2Title: "มาตรฐานที่ 2",
+            std3Sub: "การจัดประสบการณ์",
+            std3Title: "มาตรฐานที่ 3"
         };
 
         let welcomeBlocks = [];
@@ -879,6 +909,13 @@
             document.getElementById('builder-header-title').value = headerSettings.headerTitle || "";
             document.getElementById('builder-header-subtitle').value = headerSettings.headerSubtitle || "";
 
+            document.getElementById('builder-std1-sub').value = headerSettings.std1Sub || "คุณภาพผู้เรียน";
+            document.getElementById('builder-std1-title').value = headerSettings.std1Title || "มาตรฐานที่ 1";
+            document.getElementById('builder-std2-sub').value = headerSettings.std2Sub || "การบริหารจัดการ";
+            document.getElementById('builder-std2-title').value = headerSettings.std2Title || "มาตรฐานที่ 2";
+            document.getElementById('builder-std3-sub').value = headerSettings.std3Sub || "การจัดประสบการณ์";
+            document.getElementById('builder-std3-title').value = headerSettings.std3Title || "มาตรฐานที่ 3";
+
             liveUpdateHeader();
         }
 
@@ -895,10 +932,33 @@
             headerSettings.headerTitle = document.getElementById('builder-header-title').value.trim();
             headerSettings.headerSubtitle = document.getElementById('builder-header-subtitle').value.trim();
 
+            headerSettings.std1Sub = document.getElementById('builder-std1-sub').value.trim() || "คุณภาพผู้เรียน";
+            headerSettings.std1Title = document.getElementById('builder-std1-title').value.trim() || "มาตรฐานที่ 1";
+            headerSettings.std2Sub = document.getElementById('builder-std2-sub').value.trim() || "การบริหารจัดการ";
+            headerSettings.std2Title = document.getElementById('builder-std2-title').value.trim() || "มาตรฐานที่ 2";
+            headerSettings.std3Sub = document.getElementById('builder-std3-sub').value.trim() || "การจัดประสบการณ์";
+            headerSettings.std3Title = document.getElementById('builder-std3-title').value.trim() || "มาตรฐานที่ 3";
+
             document.getElementById("header-title-display").textContent = headerSettings.headerTitle || "ระบบการประเมินคุณภาพภายนอก สมศ. รอบ 5";
             document.getElementById("header-subtitle-display").textContent = headerSettings.headerSubtitle || "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล (แผงแอดมินหลังบ้าน)";
 
             document.querySelectorAll("#school-name-text, #footer-school-name").forEach(el => el.textContent = headerSettings.schoolName || "โรงเรียนปากชมวิทยา");
+
+            // Update Standard Card Tabs & Gauges
+            document.getElementById("tab-sub-1").textContent = headerSettings.std1Sub;
+            document.getElementById("tab-title-1").textContent = headerSettings.std1Title;
+            document.getElementById("gauge-sub-1").textContent = headerSettings.std1Sub;
+            document.getElementById("gauge-title-1").textContent = headerSettings.std1Title;
+
+            document.getElementById("tab-sub-2").textContent = headerSettings.std2Sub;
+            document.getElementById("tab-title-2").textContent = headerSettings.std2Title;
+            document.getElementById("gauge-sub-2").textContent = headerSettings.std2Sub;
+            document.getElementById("gauge-title-2").textContent = headerSettings.std2Title;
+
+            document.getElementById("tab-sub-3").textContent = headerSettings.std3Sub;
+            document.getElementById("tab-title-3").textContent = headerSettings.std3Title;
+            document.getElementById("gauge-sub-3").textContent = headerSettings.std3Sub;
+            document.getElementById("gauge-title-3").textContent = headerSettings.std3Title;
 
             const logoImg = document.getElementById("logo-image-display");
             const logoFallback = document.getElementById("logo-icon-fallback");
@@ -1112,36 +1172,38 @@
 
         function calculateDynamicProgress() {
             try {
-                let totalDocsCount = 0;
-                let uploadedDocsCount = 0;
-                let mCount = { '1': { total: 0, uploaded: 0 }, '2': { total: 0, uploaded: 0 }, '3': { total: 0, uploaded: 0 } };
+                let totalTopicsCount = 0;
+                let completedTopicsCount = 0;
+                let mCount = { '1': { total: 0, completed: 0 }, '2': { total: 0, completed: 0 }, '3': { total: 0, completed: 0 } };
 
                 for (let stdId = 1; stdId <= 3; stdId++) {
                     const key = String(stdId);
                     const targetData = sarData[key] || [];
                     if (Array.isArray(targetData)) {
                         targetData.forEach(topic => {
+                            totalTopicsCount++;
+                            mCount[key].total++;
+
                             const docs = topic && Array.isArray(topic.documents) ? topic.documents : [];
-                            docs.forEach(doc => {
-                                totalDocsCount++;
-                                mCount[key].total++;
-                                
+                            // ตรวจสอบว่าประเด็นพิจารณานี้ มีการแนบหลักฐาน (ลิงก์หรือรูปภาพ) อย่างน้อย 1 รายการหรือไม่
+                            const hasValidEvidence = docs.some(doc => {
                                 const hasUrl = doc && doc.url && typeof doc.url === 'string' && doc.url.trim() !== "";
                                 const hasImages = doc && Array.isArray(doc.images) && doc.images.length > 0;
-
-                                if (hasUrl || hasImages) {
-                                    uploadedDocsCount++;
-                                    mCount[key].uploaded++;
-                                }
+                                return hasUrl || hasImages;
                             });
+
+                            if (hasValidEvidence) {
+                                completedTopicsCount++;
+                                mCount[key].completed++;
+                            }
                         });
                     }
                 }
 
-                const totalPercent = totalDocsCount > 0 ? Math.round((uploadedDocsCount / totalDocsCount) * 100) : 0;
-                const m1Percent = mCount['1'].total > 0 ? Math.round((mCount['1'].uploaded / mCount['1'].total) * 100) : 0;
-                const m2Percent = mCount['2'].total > 0 ? Math.round((mCount['2'].uploaded / mCount['2'].total) * 100) : 0;
-                const m3Percent = mCount['3'].total > 0 ? Math.round((mCount['3'].uploaded / mCount['3'].total) * 100) : 0;
+                const totalPercent = totalTopicsCount > 0 ? Math.round((completedTopicsCount / totalTopicsCount) * 100) : 0;
+                const m1Percent = mCount['1'].total > 0 ? Math.round((mCount['1'].completed / mCount['1'].total) * 100) : 0;
+                const m2Percent = mCount['2'].total > 0 ? Math.round((mCount['2'].completed / mCount['2'].total) * 100) : 0;
+                const m3Percent = mCount['3'].total > 0 ? Math.round((mCount['3'].completed / mCount['3'].total) * 100) : 0;
 
                 document.getElementById('progress-total-percentage').textContent = `${totalPercent}%`;
                 document.getElementById('progress-m1-text').textContent = `${m1Percent}%`;
@@ -1178,9 +1240,9 @@
                 if (!btn) continue;
                 const cfg = configs[id];
                 if (id === tabId) {
-                    btn.className = `tab-btn group p-3.5 rounded-2xl ${cfg.activeBg} border-l-8 ${cfg.border} border-t border-r border-b shadow-lg text-left flex items-center gap-2.5 transition-all duration-300`;
+                    btn.className = `tab-btn group p-3 rounded-2xl ${cfg.activeBg} border-l-8 ${cfg.border} border-t border-r border-b shadow-lg text-left flex items-center gap-2.5 transition-all duration-300`;
                 } else {
-                    btn.className = `tab-btn group p-3.5 rounded-2xl bg-white border-l-8 ${cfg.border} ${cfg.hoverBorder} border-t border-r border-b border-slate-200 shadow-md text-left flex items-center gap-2.5 opacity-90 hover:opacity-100 hover:bg-slate-50 transition-all duration-300`;
+                    btn.className = `tab-btn group p-3 rounded-2xl bg-white border-l-8 ${cfg.border} ${cfg.hoverBorder} border-t border-r border-b border-slate-200 shadow-md text-left flex items-center gap-2.5 opacity-90 hover:opacity-100 hover:bg-slate-50 transition-all duration-300`;
                 }
             }
 
