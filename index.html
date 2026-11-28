@@ -97,9 +97,9 @@
                     <div id="tab-icon-box-1" class="w-10 h-10 rounded-xl bg-[#a855f7] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-purple-300 group-hover:bg-white group-hover:text-[#a855f7] group-hover:border-[#a855f7] transition-all duration-300">
                         <i class="fa-solid fa-star"></i>
                     </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-bold text-[#7e22ce] tracking-wider block">คุณภาพผู้เรียน</span>
-                        <h3 id="tab-title-1" class="text-xs md:text-sm font-extrabold text-[#581c87]">มาตรฐานที่ 1</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-1" class="text-[10px] uppercase font-bold text-[#7e22ce] tracking-wider block whitespace-nowrap truncate">คุณภาพผู้เรียน</span>
+                        <h3 id="tab-title-1" class="text-xs md:text-sm font-extrabold text-[#581c87] whitespace-nowrap truncate">มาตรฐานที่ 1</h3>
                     </div>
                 </button>
 
@@ -108,9 +108,9 @@
                     <div id="tab-icon-box-2" class="w-10 h-10 rounded-xl bg-[#f59e0b] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-amber-300 group-hover:bg-white group-hover:text-[#f59e0b] group-hover:border-[#f59e0b] transition-all duration-300">
                         <i class="fa-solid fa-folder-open"></i>
                     </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-bold text-[#b45309] tracking-wider block">การบริหารจัดการ</span>
-                        <h3 id="tab-title-2" class="text-xs md:text-sm font-extrabold text-[#713f12]">มาตรฐานที่ 2</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-2" class="text-[10px] uppercase font-bold text-[#b45309] tracking-wider block whitespace-nowrap truncate">การบริหารจัดการ</span>
+                        <h3 id="tab-title-2" class="text-xs md:text-sm font-extrabold text-[#713f12] whitespace-nowrap truncate">มาตรฐานที่ 2</h3>
                     </div>
                 </button>
 
@@ -119,9 +119,9 @@
                     <div id="tab-icon-box-3" class="w-10 h-10 rounded-xl bg-[#14b8a6] text-white flex items-center justify-center text-base flex-shrink-0 shadow-sm border border-teal-300 group-hover:bg-white group-hover:text-[#14b8a6] group-hover:border-[#14b8a6] transition-all duration-300">
                         <i class="fa-solid fa-chalkboard-user"></i>
                     </div>
-                    <div>
-                        <span class="text-[10px] uppercase font-bold text-[#0f766e] tracking-wider block">การจัดประสบการณ์</span>
-                        <h3 id="tab-title-3" class="text-xs md:text-sm font-extrabold text-[#134e4a]">มาตรฐานที่ 3</h3>
+                    <div class="min-w-0 flex-1">
+                        <span id="tab-sub-3" class="text-[10px] uppercase font-bold text-[#0f766e] tracking-wider block whitespace-nowrap truncate">การจัดประสบการณ์</span>
+                        <h3 id="tab-title-3" class="text-xs md:text-sm font-extrabold text-[#134e4a] whitespace-nowrap truncate">มาตรฐานที่ 3</h3>
                     </div>
                 </button>
             </div>
@@ -206,7 +206,7 @@
     </div>
 
     <script>
-        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwTIoD9LfLqCtMp7E9o4kTYDONctTsXYT4lkQ13D3T8xv6ysmjy0fHdn8Kls-7gGEpA/exec";
+        const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/YOUR_APPS_SCRIPT_ID/exec";
 
         let activeStandardId = 1;
         let isLandscapeMode = false;
@@ -219,7 +219,13 @@
             schoolName: "โรงเรียนปากชมวิทยา",
             schoolLogo: "",
             headerTitle: "ระบบการประเมินคุณภาพภายนอก สมศ. รอบ 5",
-            headerSubtitle: "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล"
+            headerSubtitle: "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล",
+            std1Sub: "คุณภาพผู้เรียน",
+            std1Title: "มาตรฐานที่ 1",
+            std2Sub: "การบริหารจัดการ",
+            std2Title: "มาตรฐานที่ 2",
+            std3Sub: "การจัดประสบการณ์",
+            std3Title: "มาตรฐานที่ 3"
         };
 
         let welcomeBlocks = [];
@@ -399,6 +405,14 @@
             document.getElementById("header-title-display").textContent = headerSettings.headerTitle || "ระบบการประเมินคุณภาพภายนอก สมศ. รอบ 5";
             document.getElementById("header-subtitle-display").textContent = headerSettings.headerSubtitle || "ศูนย์ข้อมูลเอกสารและหลักฐานเชิงประจักษ์ดิจิทัล";
             document.querySelectorAll("#school-name-text, #footer-school-name").forEach(el => el.textContent = headerSettings.schoolName || "โรงเรียนปากชมวิทยา");
+
+            // Update Standard Card Tabs
+            document.getElementById("tab-sub-1").textContent = headerSettings.std1Sub || "คุณภาพผู้เรียน";
+            document.getElementById("tab-title-1").textContent = headerSettings.std1Title || "มาตรฐานที่ 1";
+            document.getElementById("tab-sub-2").textContent = headerSettings.std2Sub || "การบริหารจัดการ";
+            document.getElementById("tab-title-2").textContent = headerSettings.std2Title || "มาตรฐานที่ 2";
+            document.getElementById("tab-sub-3").textContent = headerSettings.std3Sub || "การจัดประสบการณ์";
+            document.getElementById("tab-title-3").textContent = headerSettings.std3Title || "มาตรฐานที่ 3";
 
             const logoImg = document.getElementById("logo-image-display");
             const logoFallback = document.getElementById("logo-icon-fallback");
