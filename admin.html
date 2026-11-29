@@ -476,13 +476,15 @@
             <div class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
                 <input type="hidden" id="edit-doc-topic-idx">
                 <input type="hidden" id="edit-doc-doc-idx">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">ชื่อเอกสารหลักฐาน (.pdf, .xlsx, .docx, วิดีโอ)</label>
-                    <input type="text" id="edit-doc-name" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-medium" placeholder="เช่น รายงานผลสัมฤทธิ์ทางการเรียน.pdf">
+                
+                <div id="multi-doc-inputs-wrapper" class="space-y-3">
+                    <!-- รายการไฟล์เอกสารที่เพิ่ม/แก้ไข จะแสดงตรงนี้ -->
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">ลิงก์ Google Drive / YouTube / ลิงก์ไฟล์วิดีโอ</label>
-                    <input type="text" id="edit-doc-url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-mono">
+
+                <div id="add-more-doc-row-box" class="pt-1">
+                    <button type="button" onclick="addMoreDocInputRow()" class="w-full py-2 border-2 border-dashed border-emerald-400 bg-emerald-50/70 hover:bg-emerald-100 text-[#166534] rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-circle-plus"></i> เพิ่มไฟล์เอกสารอีก 1 รายการ (เรียงต่อกันในหัวข้อนี้)
+                    </button>
                 </div>
 
                 <div class="p-3.5 bg-slate-50 rounded-2xl border-2 border-[#84cc16] space-y-2.5">
@@ -1302,30 +1304,36 @@
                             <button onclick="openEditDocModal(${topicIndex}, ${docIndex})" class="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-bold rounded-xl border border-slate-200 hover:bg-slate-100 transition-all">
                                 <i class="fa-solid fa-pen-to-square"></i> แก้ไข
                             </button>
+                            <button onclick="confirmDeleteDocFromList(${topicIndex}, ${docIndex})" class="px-2.5 py-1 bg-rose-50 text-rose-600 text-xs font-bold rounded-xl border border-rose-200 hover:bg-rose-100 transition-all">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
                     </div>
                 `).join('');
 
                 itemDiv.innerHTML = `
-                    <div class="w-full flex justify-between items-center p-4 font-bold text-slate-800 ${cfg.headerBg} border-b border-emerald-100">
-                        <div class="flex items-center gap-3 cursor-pointer" onclick="toggleAccordion('${uniqueId}')">
+                    <div class="w-full flex justify-between items-center p-4 font-bold text-slate-800 ${cfg.headerBg} cursor-pointer border-b border-emerald-100" onclick="toggleAccordion('${uniqueId}')">
+                        <div class="flex items-center gap-3">
                             <i id="icon-${uniqueId}" class="fa-solid fa-chevron-down ${cfg.iconColor} bg-white p-2 rounded-full text-xs border-2 ${cfg.iconBorder} transition-transform"></i>
                             <span class="text-xs md:text-sm text-slate-800 font-extrabold">${item.title}</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="openEditTopicModal(${topicIndex})" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-xl transition-all border border-slate-200 shadow-sm">
-                                <i class="fa-solid fa-pen-to-square mr-1"></i> แก้ไขหัวข้อ
+                        <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                            <span class="text-[11px] ${cfg.badgeBg} font-bold px-3 py-1 rounded-full border hidden sm:inline-block">${docs.length} รายการ</span>
+                            <button onclick="openEditTopicModal(${topicIndex})" class="p-1.5 bg-white text-slate-600 hover:text-emerald-700 rounded-xl border border-slate-200 text-xs shadow-sm" title="แก้ไขชื่อหัวข้อ">
+                                <i class="fa-solid fa-pen"></i>
                             </button>
-                            <button onclick="openAddDocModal(${topicIndex})" class="px-2.5 py-1 ${cfg.btnBg} text-white text-xs font-bold rounded-xl shadow-sm transition-all hover:shadow-md">
-                                <i class="fa-solid fa-plus mr-1"></i> เพิ่มไฟล์
-                            </button>
-                            <button onclick="confirmDeleteTopicItem(${topicIndex})" class="p-1 text-slate-400 hover:text-rose-500 rounded-xl transition-all">
-                                <i class="fa-solid fa-trash-can"></i>
+                            <button onclick="confirmDeleteTopicItem(${topicIndex})" class="p-1.5 bg-white text-rose-500 hover:text-rose-700 rounded-xl border border-slate-200 text-xs shadow-sm" title="ลบหัวข้อนี้">
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
                     </div>
-                    <div id="content-${uniqueId}" class="hidden border-t border-emerald-200/80 bg-[#f8fafc] p-4 space-y-2">
+                    <div id="content-${uniqueId}" class="hidden border-t border-emerald-200/80 bg-[#f8fafc] p-4 space-y-2.5">
                         ${docs.length > 0 ? docRows : '<p class="text-xs text-slate-400 font-bold text-center py-2">ยังไม่มีไฟล์เอกสารในกลุ่มหัวข้อนี้</p>'}
+                        <div class="pt-1 text-center">
+                            <button onclick="openAddDocModal(${topicIndex})" class="w-full py-2 border-2 border-dashed border-slate-300 hover:border-[#166534] text-slate-600 hover:text-[#166534] bg-white rounded-2xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> เพิ่มเอกสารหลักฐานในหัวข้อนี้
+                            </button>
+                        </div>
                     </div>
                 `;
                 container.appendChild(itemDiv);
@@ -1334,12 +1342,22 @@
             calculateDynamicProgress();
         }
 
+        function confirmDeleteDocFromList(topicIdx, docIdx) {
+            showConfirmModal("ลบไฟล์เอกสาร", "คุณแน่ใจหรือไม่ว่าต้องการลบไฟล์เอกสารนี้?", function() {
+                const key = String(activeStandardId);
+                sarData[key][topicIdx].documents.splice(docIdx, 1);
+                localStorage.setItem("sar_data_config", JSON.stringify(sarData));
+                renderStandard(activeStandardId);
+                syncDataToGoogleSheets();
+            });
+        }
+
         function openEditTopicModal(topicIdx) {
             const key = String(activeStandardId);
-            const targetTopic = sarData[key] ? sarData[key][topicIdx] : null;
-            if (!targetTopic) return;
+            const topic = sarData[key][topicIdx];
+            if (!topic) return;
             document.getElementById('edit-topic-idx').value = topicIdx;
-            document.getElementById('edit-topic-title-input').value = targetTopic.title || "";
+            document.getElementById('edit-topic-title-input').value = topic.title || "";
             document.getElementById('edit-topic-modal').classList.remove('hidden');
         }
 
@@ -1349,30 +1367,78 @@
 
         function saveTopicTitleEdit() {
             const topicIdx = parseInt(document.getElementById('edit-topic-idx').value);
-            const titleVal = document.getElementById('edit-topic-title-input').value.trim();
-
-            if (!titleVal) {
+            const newTitle = document.getElementById('edit-topic-title-input').value.trim();
+            if (!newTitle) {
                 showToast("กรุณากรอกชื่อประเด็นพิจารณา", false);
                 return;
             }
-
             const key = String(activeStandardId);
-            if (sarData[key] && sarData[key][topicIdx]) {
-                sarData[key][topicIdx].title = titleVal;
-                localStorage.setItem("sar_data_config", JSON.stringify(sarData));
-                closeEditTopicModal();
-                renderStandard(activeStandardId);
-                syncDataToGoogleSheets();
-                showToast("แก้ไขชื่อประเด็นพิจารณาเรียบร้อยแล้ว");
-            }
+            sarData[key][topicIdx].title = newTitle;
+            localStorage.setItem("sar_data_config", JSON.stringify(sarData));
+            closeEditTopicModal();
+            renderStandard(activeStandardId);
+            syncDataToGoogleSheets();
+        }
+
+        function renderMultiDocInputRows(items, allowRemove = true) {
+            const wrapper = document.getElementById('multi-doc-inputs-wrapper');
+            if (!wrapper) return;
+            wrapper.innerHTML = "";
+
+            items.forEach((item, idx) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = "doc-input-row p-3.5 bg-emerald-50/40 rounded-2xl border border-emerald-200 space-y-2 relative";
+                rowDiv.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-[11px] font-extrabold text-[#166534] flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-[#166534] text-white inline-flex items-center justify-center text-[10px]">${idx + 1}</span>
+                            รายการเอกสารที่ ${idx + 1}
+                        </span>
+                        ${(allowRemove && items.length > 1) ? `<button type="button" onclick="removeDocInputRow(this)" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200"><i class="fa-solid fa-trash-can mr-1"></i>ลบช่องนี้</button>` : ''}
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ชื่อเอกสารหลักฐาน (.pdf, .xlsx, .docx, วิดีโอ)</label>
+                        <input type="text" class="multi-doc-name w-full px-3.5 py-2 border border-slate-200 bg-white rounded-xl text-xs font-medium" value="${(item.name || '').replace(/"/g, '&quot;')}" placeholder="เช่น รายงานผลสัมฤทธิ์ทางการเรียน.pdf">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">ลิงก์ Google Drive / YouTube / ลิงก์ไฟล์วิดีโอ</label>
+                        <input type="text" class="multi-doc-url w-full px-3.5 py-2 border border-slate-200 bg-white rounded-xl text-xs font-mono" value="${(item.url || '').replace(/"/g, '&quot;')}" placeholder="https://drive.google.com/file/d/...">
+                    </div>
+                `;
+                wrapper.appendChild(rowDiv);
+            });
+        }
+
+        function getCurrentDocInputRows() {
+            const rows = document.querySelectorAll('#multi-doc-inputs-wrapper .doc-input-row');
+            const list = [];
+            rows.forEach(row => {
+                const name = row.querySelector('.multi-doc-name').value;
+                const url = row.querySelector('.multi-doc-url').value;
+                list.push({ name, url });
+            });
+            return list;
+        }
+
+        function addMoreDocInputRow() {
+            const current = getCurrentDocInputRows();
+            current.push({ name: "", url: "" });
+            renderMultiDocInputRows(current, true);
+        }
+
+        function removeDocInputRow(btn) {
+            const row = btn.closest('.doc-input-row');
+            if (row) row.remove();
+            const remaining = getCurrentDocInputRows();
+            renderMultiDocInputRows(remaining.length > 0 ? remaining : [{ name: "", url: "" }], true);
         }
 
         function openAddDocModal(topicIdx) {
-            document.getElementById('edit-doc-modal-title').innerText = "เพิ่มเอกสารเชิงประจักษ์ใหม่";
+            document.getElementById('edit-doc-modal-title').innerText = "เพิ่มเอกสารเชิงประจักษ์ใหม่ (เพิ่มได้หลายไฟล์พร้อมกัน)";
             document.getElementById('edit-doc-topic-idx').value = topicIdx;
             document.getElementById('edit-doc-doc-idx').value = "";
-            document.getElementById('edit-doc-name').value = "";
-            document.getElementById('edit-doc-url').value = "";
+            renderMultiDocInputRows([{ name: "", url: "" }], true);
+            document.getElementById('add-more-doc-row-box').classList.remove('hidden');
             activeEditDocImages = [];
             renderDocAttachedImagesPreviews();
             document.getElementById('btn-delete-doc').classList.add('hidden');
@@ -1385,8 +1451,8 @@
             document.getElementById('edit-doc-modal-title').innerText = "แก้ไขข้อมูลเอกสารหลักฐาน";
             document.getElementById('edit-doc-topic-idx').value = topicIdx;
             document.getElementById('edit-doc-doc-idx').value = docIdx;
-            document.getElementById('edit-doc-name').value = targetDoc.name || "";
-            document.getElementById('edit-doc-url').value = targetDoc.url || "";
+            renderMultiDocInputRows([{ name: targetDoc.name || "", url: targetDoc.url || "" }], false);
+            document.getElementById('add-more-doc-row-box').classList.add('hidden');
             activeEditDocImages = targetDoc.images ? [...targetDoc.images] : [];
             renderDocAttachedImagesPreviews();
             document.getElementById('btn-delete-doc').classList.remove('hidden');
@@ -1400,28 +1466,41 @@
         function saveDocItemEdits() {
             const topicIdx = parseInt(document.getElementById('edit-doc-topic-idx').value);
             const docIdxVal = document.getElementById('edit-doc-doc-idx').value;
-            const nameVal = document.getElementById('edit-doc-name').value.trim();
-            const urlVal = document.getElementById('edit-doc-url').value.trim();
+            const rawRows = getCurrentDocInputRows();
 
-            if (!nameVal) {
-                showToast("กรุณากรอกชื่อเอกสาร", false);
+            const validDocs = rawRows
+                .map(r => ({ name: r.name.trim(), url: r.url.trim() }))
+                .filter(r => r.name !== "" || r.url !== "");
+
+            if (validDocs.length === 0) {
+                showToast("กรุณากรอกชื่อเอกสารอย่างน้อย 1 รายการ", false);
+                return;
+            }
+
+            if (validDocs.some(d => !d.name)) {
+                showToast("กรุณากรอกชื่อเอกสารให้ครบทุกรายการที่เพิ่ม", false);
                 return;
             }
 
             const key = String(activeStandardId);
             if (!sarData[key][topicIdx].documents) sarData[key][topicIdx].documents = [];
 
-            const docPayload = { 
-                name: nameVal, 
-                url: urlVal,
-                images: activeEditDocImages
-            };
-
             if (docIdxVal === "") {
-                sarData[key][topicIdx].documents.push(docPayload);
+                // เพิ่มเอกสารหลายรายการเรียงต่อกันในหัวข้อเดียวกัน
+                validDocs.forEach((item, index) => {
+                    sarData[key][topicIdx].documents.push({
+                        name: item.name,
+                        url: item.url,
+                        images: index === 0 ? [...activeEditDocImages] : []
+                    });
+                });
             } else {
                 const docIdx = parseInt(docIdxVal);
-                sarData[key][topicIdx].documents[docIdx] = docPayload;
+                sarData[key][topicIdx].documents[docIdx] = {
+                    name: validDocs[0].name,
+                    url: validDocs[0].url,
+                    images: [...activeEditDocImages]
+                };
             }
 
             localStorage.setItem("sar_data_config", JSON.stringify(sarData));
