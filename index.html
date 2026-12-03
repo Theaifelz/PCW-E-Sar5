@@ -588,7 +588,7 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 bg-white border border-slate-100 rounded-2xl gap-2 hover:bg-slate-50/80 transition-colors">
                         <span class="text-xs md:text-sm text-slate-700 font-bold flex items-center flex-wrap gap-1.5">
                             <i class="fa-solid fa-file-pdf text-rose-500 mr-1 text-base"></i>${doc.name}
-                            ${subFilesCount > 0 ? `<span class="text-[10px] bg-emerald-50 text-[#166534] border border-emerald-200 px-2 py-0.5 rounded-md font-bold"><i class="fa-solid fa-layer-group mr-1"></i>${subFilesCount} ไฟล์</span>` : ''}
+                            ${subFilesCount > 1 ? `<span class="text-[10px] bg-emerald-50 text-[#166534] border border-emerald-200 px-2 py-0.5 rounded-md font-bold"><i class="fa-solid fa-layer-group mr-1"></i>${subFilesCount} ไฟล์</span>` : ''}
                             ${doc.images && doc.images.length > 0 ? `<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-normal"><i class="fa-solid fa-images mr-1"></i>${doc.images.length} รูป</span>` : ''}
                         </span>
                         
